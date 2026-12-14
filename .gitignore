@@ -44,6 +44,7 @@ dist/
 .*
 !.gitignore
 !.github/
+!.gitleaksignore
 
 # Swarm, ceremony, and local development files
 .garden/

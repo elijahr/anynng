@@ -18,6 +18,11 @@ task test, "Run test suite":
   for file in listFiles("tests"):
     if (file.startsWith("tests/test") or file.startsWith("tests/t")) and
         file.endsWith(".nim") and not file.endsWith("config.nims"):
+      if file == "tests/t_interop_libnng.nim" and
+          not fileExists(".cache/nng-upstream/build/libnng.dylib") and
+          not fileExists(".cache/nng-upstream/build/libnng.so"):
+        echo "Skipping tests/t_interop_libnng.nim (upstream libnng not built)"
+        continue
       exec "nim r --hints:off " & file
 
 task docgen, "Generate API documentation for Starlight":

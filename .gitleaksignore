@@ -1,0 +1,2 @@
+# RFC 6455 section 1.3 example Sec-WebSocket-Key ("the sample nonce") in WebSocket unit test
+2183d46eb1833623a922ef8134a7760c6a0f301b:tests/t_native_transports.nim:generic-api-key:189
