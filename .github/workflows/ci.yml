@@ -90,6 +90,14 @@ jobs:
       - name: TypeScript Lint / Typecheck
         run: npm run lint
 
+      - name: Install WASI SDK
+        run: |
+          curl -sSL "https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz" -o /tmp/wasi-sdk.tar.gz
+          sudo mkdir -p /opt/wasi-sdk
+          sudo tar -xzf /tmp/wasi-sdk.tar.gz -C /opt/wasi-sdk --strip-components=1
+          sudo ln -sf /opt/wasi-sdk/share/wasi-sysroot /opt/wasi-sysroot
+          echo "/opt/wasi-sdk/bin" >> "$GITHUB_PATH"
+
       - name: Compile WASM Module
         run: bash scripts/compile_wasm.sh
 
